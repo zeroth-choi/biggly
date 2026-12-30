@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zeroth | Links</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <!-- 상단 프로필 영역 -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <img
+          class="avatar-img"
+          src="assets/profile.jpg"
+          alt="Zeroth 프로필 이미지"
+        />
+      </div>
+      <h1 class="profile-name">Zeroth</h1>
+      <p class="profile-bio">원리에서 미래까지, 과학과 IT기술의 최전선을 기록합니다.</p>
+    </header>
+
+    <!-- 하단 링크 목록 영역 (세로 배치) -->
+    <section class="links-section" aria-label="링크 목록">
+      <!-- 1. 이메일 -->
+      <a class="link-card" href="https://mail.google.com/mail/?view=cm&to=zeroth.ch@gmail.com" target="_blank" rel="noopener noreferrer">
+        <img class="link-thumb" src="assets/link-email.svg" alt="이메일 대표 이미지" />
+        <div class="link-body">
+          <span class="link-title">이메일</span>
+          <span class="link-desc">협업, 기술 문의 및 다양한 이야기를 나눕니다.</span>
+          <span class="link-meta">
+            <span class="meta-badge">Contact</span>
+            <span>메일 보내기</span>
+          </span>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <!-- 2. 블로그 -->
+      <a class="link-card" href="https://blog.naver.com/the_zeroth" target="_blank" rel="noopener noreferrer">
+        <img class="link-thumb" src="assets/link-blog.svg" alt="블로그 대표 이미지" />
+        <div class="link-body">
+          <span class="link-title">블로그</span>
+          <span class="link-desc">과학 원리부터 최신 IT 트렌드까지 깊이 있게 기록합니다.</span>
+          <span class="link-meta">
+            <span class="meta-badge">Blog</span>
+            <span>아티클 보기</span>
+          </span>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <!-- 3. GitHub -->
+      <a class="link-card" href="https://github.com/zeroth-choi/" target="_blank" rel="noopener noreferrer">
+        <img class="link-thumb" src="assets/link-github.svg" alt="GitHub 대표 이미지" />
+        <div class="link-body">
+          <span class="link-title">GitHub</span>
+          <span class="link-desc">실험적인 코드와 오픈소스 프로젝트를 공개합니다.</span>
+          <span class="link-meta">
+            <span class="meta-badge">Code</span>
+            <span>저장소 보기</span>
+          </span>
+        </div>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <button id="openAddModal" class="add-card-btn" type="button">
+      <span>+</span>
+      <span>새 링크 카드 추가</span>
+    </button>
+
+    <footer class="page-footer">
+      © 2026 Zeroth
+    </footer>
+  </main>
+
+  <!-- 모바일 카드 추가 바텀 시트 -->
+  <div id="addCardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">새 링크 카드 추가</h2>
+        <button id="closeAddModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+
+      <form id="addCardForm" class="card-form">
+        <div class="form-field">
+          <label class="form-label" for="cardTitle">제목 *</label>
+          <input id="cardTitle" class="form-input" type="text" placeholder="예: YouTube, 포트폴리오" maxlength="30" required />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="cardDesc">설명 문구</label>
+          <input id="cardDesc" class="form-input" type="text" placeholder="예: 기술 영상과 강의를 공유합니다." maxlength="60" />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="cardUrl">링크 주소 또는 이메일 *</label>
+          <input id="cardUrl" class="form-input" type="text" inputmode="url" placeholder="https://example.com 또는 이메일" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="cardBadge">배지</label>
+            <input id="cardBadge" class="form-input" type="text" placeholder="Link" maxlength="14" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="cardMeta">안내 문구</label>
+            <input id="cardMeta" class="form-input" type="text" placeholder="바로가기" maxlength="18" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">대표 아이콘</span>
+          <div class="icon-picker" id="iconPicker">
+            <button type="button" class="icon-option selected" data-icon="assets/link-web.svg">
+              <img src="assets/link-web.svg" alt="웹 아이콘" />
+              <span>웹/일반</span>
+            </button>
+            <button type="button" class="icon-option" data-icon="assets/link-blog.svg">
+              <img src="assets/link-blog.svg" alt="블로그 아이콘" />
+              <span>블로그</span>
+            </button>
+            <button type="button" class="icon-option" data-icon="assets/link-github.svg">
+              <img src="assets/link-github.svg" alt="GitHub 아이콘" />
+              <span>코드</span>
+            </button>
+            <button type="button" class="icon-option" data-icon="assets/link-email.svg">
+              <img src="assets/link-email.svg" alt="이메일 아이콘" />
+              <span>이메일</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="cancelAddModal" class="btn-secondary" type="button">취소</button>
+          <button class="btn-primary" type="submit">카드 추가</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "zeroth_custom_links_v1";
+    const linksSection = document.querySelector(".links-section");
+    const openBtn = document.getElementById("openAddModal");
+    const modal = document.getElementById("addCardModal");
+    const closeBtn = document.getElementById("closeAddModal");
+    const cancelBtn = document.getElementById("cancelAddModal");
+    const form = document.getElementById("addCardForm");
+    const iconPicker = document.getElementById("iconPicker");
+    let selectedIcon = "assets/link-web.svg";
+
+    function loadCustomCards() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomCards(cards) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+    }
+
+    function normalizeHref(input) {
+      const trimmed = input.trim();
+      if (!trimmed) return "";
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+        return `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(trimmed)}`;
+      }
+      if (/^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed)) {
+        return trimmed;
+      }
+      return `https://${trimmed}`;
+    }
+
+    function createCustomCardElement(card, index) {
+      const wrap = document.createElement("div");
+      wrap.className = "link-card-wrap";
+
+      const anchor = document.createElement("a");
+      anchor.className = "link-card";
+      anchor.href = card.href;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+
+      const thumb = document.createElement("img");
+      thumb.className = "link-thumb";
+      thumb.src = card.icon || "assets/link-web.svg";
+      thumb.alt = `${card.title} 대표 이미지`;
+
+      const body = document.createElement("div");
+      body.className = "link-body";
+
+      const title = document.createElement("span");
+      title.className = "link-title";
+      title.textContent = card.title;
+
+      const desc = document.createElement("span");
+      desc.className = "link-desc";
+      desc.textContent = card.desc || "링크로 이동합니다.";
+
+      const meta = document.createElement("span");
+      meta.className = "link-meta";
+
+      const badge = document.createElement("span");
+      badge.className = "meta-badge";
+      badge.textContent = card.badge || "Link";
+
+      const metaLabel = document.createElement("span");
+      metaLabel.textContent = card.meta || "바로가기";
+
+      meta.append(badge, metaLabel);
+      body.append(title, desc, meta);
+
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("class", "link-arrow");
+      arrow.setAttribute("viewBox", "0 0 24 24");
+      arrow.setAttribute("fill", "none");
+      arrow.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M9 6L15 12L9 18");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "2");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      arrow.appendChild(path);
+
+      anchor.append(thumb, body, arrow);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "card-delete-btn";
+      delBtn.setAttribute("aria-label", `${card.title} 카드 삭제`);
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const cards = loadCustomCards();
+        cards.splice(index, 1);
+        saveCustomCards(cards);
+        renderCustomCards();
+      });
+
+      wrap.append(anchor, delBtn);
+      return wrap;
+    }
+
+    function renderCustomCards() {
+      linksSection.querySelectorAll(".link-card-wrap").forEach((el) => el.remove());
+      const cards = loadCustomCards();
+      cards.forEach((card, index) => {
+        linksSection.appendChild(createCustomCardElement(card, index));
+      });
+    }
+
+    function openModal() {
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add("open"));
+      document.getElementById("cardTitle").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      setTimeout(() => {
+        modal.hidden = true;
+      }, 200);
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    iconPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest(".icon-option");
+      if (!btn) return;
+      iconPicker.querySelectorAll(".icon-option").forEach((el) => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedIcon = btn.dataset.icon;
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("cardTitle").value.trim();
+      const desc = document.getElementById("cardDesc").value.trim();
+      const rawUrl = document.getElementById("cardUrl").value.trim();
+      const badge = document.getElementById("cardBadge").value.trim();
+      const meta = document.getElementById("cardMeta").value.trim();
+      const href = normalizeHref(rawUrl);
+
+      if (!title || !href) return;
+
+      const cards = loadCustomCards();
+      cards.push({
+        title,
+        desc: desc || "링크로 이동합니다.",
+        href,
+        badge: badge || "Link",
+        meta: meta || "바로가기",
+        icon: selectedIcon
+      });
+      saveCustomCards(cards);
+      renderCustomCards();
+      form.reset();
+      closeModal();
+    });
+
+    renderCustomCards();
+  </script>
+</body>
+</html>

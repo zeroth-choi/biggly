@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <defs>
+    <linearGradient id="emailBg" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="emailAccent" x1="24" y1="32" x2="88" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="112" height="112" rx="28" fill="url(#emailBg)"/>
+  <circle cx="86" cy="26" r="18" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="22" y="33" width="68" height="46" rx="12" fill="#FFFFFF" stroke="url(#emailAccent)" stroke-width="4"/>
+  <path d="M25 38L56 60L87 38" stroke="url(#emailAccent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="34" r="6" fill="#FB7185"/>
+</svg>

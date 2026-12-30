@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <defs>
+    <linearGradient id="blogBg" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="blogAccent" x1="24" y1="24" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="112" height="112" rx="28" fill="url(#blogBg)"/>
+  <ellipse cx="56" cy="56" rx="34" ry="14" transform="rotate(-35 56 56)" stroke="#F472B6" stroke-width="3" stroke-opacity="0.45"/>
+  <ellipse cx="56" cy="56" rx="34" ry="14" transform="rotate(35 56 56)" stroke="#F59E0B" stroke-width="3" stroke-opacity="0.45"/>
+  <rect x="34" y="30" width="44" height="52" rx="10" fill="#FFFFFF" stroke="url(#blogAccent)" stroke-width="3.5"/>
+  <path d="M44 45H68M44 56H68M44 67H58" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="80" cy="28" r="5" fill="#F472B6"/>
+</svg>
